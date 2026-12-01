@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 4.1.0-beta.0
+
+### Minor Changes
+
+- 2510e09: chore(deps): dependency updates @icazemier/gibbons ^6.0.10->^6.0.11, cosmiconfig ^10.0.0->^10.0.1, mongodb ^7.5.0->^7.9.1, mongodb-memory-server ^11.2.0->^11.4.0, @icazemier/gibbons ^6.0.10->^6.0.11, cosmiconfig ^10.0.0->^10.0.1, @types/pg ^8.11.0->^8.23.1, @types/pg-cursor ^2.7.0->^2.7.2, embedded-postgres 18.3.0-beta.17->^19.0.0-beta.20, pg ^8.11.0->^8.23.1, @changesets/cli 3.0.3->3.1.0, @commitlint/cli 21.2.3->21.3.0, @commitlint/config-conventional 21.2.3->21.3.0, @eslint/js 10.0.0->10.0.1, @types/node 26.6.5->26.6.11, eslint 10.8.0->10.16.0, eslint-config-prettier 10.1.3->10.1.9, eslint-plugin-prettier 5.4.0->5.5.7, typescript-eslint 8.66.0->8.74.0, @icazemier/gibbons (catalog)->6.0.11, cosmiconfig (catalog)->10.0.1, @types/yargs 17.0.33->17.0.35, @vitest/coverage-v8 5.0.3->5.1.2, dotenv 18.0.7->18.0.10, rimraf 6.1.3->6.1.4, vitest 5.0.3->5.1.2
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 4.0.0
 
 ### Major Changes
