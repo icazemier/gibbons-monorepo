@@ -15,6 +15,7 @@ allowBuilds:
   embedded-postgres: true
   "@embedded-postgres/darwin-arm64": true
   "@embedded-postgres/linux-x64": true
+  "@embedded-postgres/linux-arm64": true
 
 # Security pins, not cruft. Every entry maps to an advisory in a transitive of
 # eslint or typedoc — packages we cannot bump directly because nothing declares
@@ -41,10 +42,10 @@ allowBuilds:
 # API, calls `load` — keeps a single js-yaml 4 in the tree and no 3.x line.
 # The floor is ^4.3.1, not ^4.3.0: 4.3.0 is still vulnerable to GHSA-5p4m.
 overrides:
-  minimatch: ^10.2.6
+  minimatch: ^11.0.8
   vite: ^8.3.4
-  fast-uri: ^3.1.5
-  follow-redirects: ^1.16.0
+  fast-uri: ^4.2.3
+  follow-redirects: ^1.16.2
   postcss: ^8.5.27
   picomatch: ^4.0.5
   source-map-js: ^1.2.2
@@ -52,9 +53,11 @@ overrides:
   braces: ^3.0.3
   js-yaml: ^4.3.2
   read-yaml-file: ^2.1.0
-  linkify-it: ^5.0.2
-  markdown-it: ^14.3.2
+  linkify-it: ^6.1.0
+  markdown-it: ^15.0.3
   esbuild: ^0.28.1
+  cross-spawn: ^7.1.0
+  typedoc>minimatch: ^10.2.6
 
 # Single source of truth for shared DEV dependency versions.
 # Packages reference these via "catalog:". Bump once here.
