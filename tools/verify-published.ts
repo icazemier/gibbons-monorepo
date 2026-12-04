@@ -38,16 +38,18 @@ export interface RegistryTarget {
 }
 
 // A publish is visible within seconds, but not always instantly, so a miss is
-// retried before it is called a failure. npm's registry can take well over a
-// minute to serve a freshly published version (CDN propagation). The 3.1.2-beta.2
-// release measured this: the first package checked (gibbons-mongodb) still was
-// not served on npm after ~57s of retries, and the whole check had to be
-// re-run. The window below outlasts that measured worst case, so a slow-but-
-// healthy npm publish is not mistaken for a missing one. A miss only ever costs
-// the retry budget, so the cost of a generous window is paid only by the slowest
-// package; the rest return as soon as their version is served.
-const RETRIES = 24;
-const RETRY_DELAY_MS = 5000;
+// retried before it is called a failure. npm's registry can take minutes to
+// serve a freshly published version (async processing / CDN propagation):
+// the 3.1.2-beta.2 release measured ~57s, and the 2026-12-04 releases
+// measured gibbons-mongodb at 4m30s after the publish step had exited 0 —
+// well past the old 2-minute window, which red-X'd a release that had fully
+// shipped. The window below outlasts that measured worst case, so a
+// slow-but-healthy npm publish is not mistaken for a missing one. A miss
+// only ever costs the retry budget, so the cost of a generous window is paid
+// only by the slowest package; the rest return as soon as their version is
+// served.
+const RETRIES = 60;
+const RETRY_DELAY_MS = 10000;
 
 const isServed = async (
   target: RegistryTarget,
