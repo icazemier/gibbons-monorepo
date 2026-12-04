@@ -107,3 +107,4 @@ catalog:
 
 minimumReleaseAgeExclude:
   - vite@8.3.4
+  - mongodb@7.10.0
