@@ -78,7 +78,7 @@ catalog:
   # Shared RUNTIME versions. Packages must not reference these with "catalog:"
   # — see above. `pnpm lint` checks that each package declares the literal range
   # named here, and `pnpm lint:fix` writes it. Bump once, here.
-  "@icazemier/gibbons": ^6.0.11
+  "@icazemier/gibbons": ^7.0.0
   cosmiconfig: ^10.0.1
   yargs: ^18.2.0
   # shared dev tooling
