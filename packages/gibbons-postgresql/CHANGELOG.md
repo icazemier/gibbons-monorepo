@@ -1,5 +1,13 @@
 # @icazemier/gibbons-postgresql
 
+## 6.0.0-beta.0
+
+### Major Changes
+
+- 1ca63f5: chore(deps): dependency updates @icazemier/gibbons ^6.0.11->^7.0.0, mongodb ^7.9.1->^7.10.0, @icazemier/gibbons ^6.0.11->7.0.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 5.0.1
 
 ### Patch Changes
