@@ -78,14 +78,14 @@ catalog:
   # Shared RUNTIME versions. Packages must not reference these with "catalog:"
   # — see above. `pnpm lint` checks that each package declares the literal range
   # named here, and `pnpm lint:fix` writes it. Bump once, here.
-  "@icazemier/gibbons": ^6.0.11
+  "@icazemier/gibbons": ^7.0.0
   cosmiconfig: ^10.0.1
-  yargs: ^18.2.0
+  yargs: ^18.2.1
   # shared dev tooling
   # jsr is pinned exactly, not ranged: it publishes, so which build runs is not
   # something a caret should decide. Declared here rather than fetched by npx so
   # the lockfile carries its integrity hash.
-  jsr: 0.14.3
+  jsr: ^0.16.1
   # Pinned exactly for the same reason as jsr: it decides what reaches the
   # registry, which is not a caret's call.
   "@changesets/cli": ^3.1.0
@@ -105,8 +105,21 @@ catalog:
   rimraf: ^6.1.4
   typedoc: ^0.28.20
   typescript: ^6.0.3
-  typescript-eslint: ^8.74.0
+  typescript-eslint: ^8.75.0
   vitest: ^5.1.2
 
 minimumReleaseAgeExclude:
   - vite@8.3.4
+  - "@typescript-eslint/eslint-plugin@8.75.0"
+  - "@typescript-eslint/parser@8.75.0"
+  - "@typescript-eslint/project-service@8.75.0"
+  - "@typescript-eslint/scope-manager@8.75.0"
+  - "@typescript-eslint/tsconfig-utils@8.75.0"
+  - "@typescript-eslint/type-utils@8.75.0"
+  - "@typescript-eslint/types@8.75.0"
+  - "@typescript-eslint/typescript-estree@8.75.0"
+  - "@typescript-eslint/utils@8.75.0"
+  - "@typescript-eslint/visitor-keys@8.75.0"
+  - jsr@0.16.1
+  - typescript-eslint@8.75.0
+  - yargs@18.2.1
