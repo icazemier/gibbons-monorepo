@@ -1,5 +1,13 @@
 # @icazemier/gibbons-postgresql
 
+## 6.0.0-beta.1
+
+### Patch Changes
+
+- bba61c3: chore(deps): dependency updates yargs ^18.2.0->^18.2.1, typescript-eslint ^8.74.0->8.75.0, yargs ^18.2.0->18.2.1, jsr 0.14.3->0.16.1
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 6.0.0-beta.0
 
 ### Major Changes
