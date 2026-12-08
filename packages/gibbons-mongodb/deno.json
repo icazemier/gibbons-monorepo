@@ -1,6 +1,6 @@
 {
   "name": "@icazemier/gibbons-mongodb",
-  "version": "5.0.0-beta.1",
+  "version": "5.0.0",
   "license": "MIT",
   "exports": "./src/index.ts",
   "exclude": [
