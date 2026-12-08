@@ -78,7 +78,7 @@
   "dependencies": {
     "@icazemier/gibbons": "^7.0.0",
     "cosmiconfig": "^10.0.1",
-    "yargs": "^18.2.0"
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
     "@types/node": "catalog:",

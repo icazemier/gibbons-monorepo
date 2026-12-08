@@ -23,7 +23,7 @@
     "pg-cursor": "npm:pg-cursor@^2.22.1",
     "@icazemier/gibbons": "npm:@icazemier/gibbons@^7.0.0",
     "cosmiconfig": "npm:cosmiconfig@^10.0.1",
-    "yargs": "npm:yargs@^18.2.0",
-    "yargs/helpers": "npm:yargs@^18.2.0/helpers"
+    "yargs": "npm:yargs@^18.2.1",
+    "yargs/helpers": "npm:yargs@^18.2.1/helpers"
   }
 }
