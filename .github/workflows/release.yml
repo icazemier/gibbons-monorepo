@@ -118,7 +118,18 @@ jobs:
       # lockfile and deno.json. Does nothing when none are pending, which is the
       # correct outcome for a merge that changed no published behaviour.
       - name: Apply pending changesets
-        run: pnpm run release:version
+        run: |
+          set -euo pipefail
+          if ! pnpm run release:version; then
+            pending=$(find .changeset -maxdepth 1 -type f -name '*.md' \
+              ! -name '.*' ! -iname 'README.md' \
+              ! -name 'AGENTS.md' ! -name 'CLAUDE.md' ! -name 'GEMINI.md' | wc -l)
+            if [ "$pending" -eq 0 ]; then
+              echo "No pending changesets; nothing to version."
+              exit 0
+            fi
+            exit 1
+          fi
 
       # Lands the bump on the release branch through a pull request the job
       # merges itself, then brings the result back into the working tree so the
