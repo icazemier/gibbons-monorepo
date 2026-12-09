@@ -36,6 +36,19 @@ permissions:
   contents: read
 
 jobs:
+  # A run on the Release workflow's own PRs whose every other job is skipped —
+  # and whose PR the Release workflow merges itself a second later — strands
+  # under this repo's workflow-approval policy for bot PRs and renders as a red
+  # run with zero jobs executed. This sentinel runs ONLY on those bot branches
+  # so the run always has one executed, succeeding job and concludes green.
+  bot-release-branch:
+    name: Bot release branch — no CI by design
+    if: "startsWith(github.head_ref, 'changeset-release/') || github.head_ref == 'chore/backmerge-main'"
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Bot release machinery branch (version bump / back-merge): the real jobs skip by design — this code already passed CI on its source branch. This sentinel makes the run conclude green."
+
   lint:
     name: Lint
     if: "!contains(github.event.head_commit.message, 'skip ci') && !startsWith(github.head_ref, 'changeset-release/') && github.head_ref != 'chore/backmerge-main'"
