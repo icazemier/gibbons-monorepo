@@ -20,7 +20,7 @@
   ],
   "imports": {
     "mongodb": "npm:mongodb@^7.0.0",
-    "@icazemier/gibbons": "npm:@icazemier/gibbons@^7.0.0",
+    "@icazemier/gibbons": "npm:@icazemier/gibbons@^7.1.0",
     "cosmiconfig": "npm:cosmiconfig@^10.0.1",
     "yargs": "npm:yargs@^18.2.1",
     "yargs/helpers": "npm:yargs@^18.2.1/helpers"
