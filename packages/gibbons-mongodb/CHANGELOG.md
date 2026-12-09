@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.1.0-beta.0
+
+### Minor Changes
+
+- 566e46a: chore(deps): dependency updates eslint-config-prettier ^10.1.9->^10.2.0, @icazemier/gibbons ^7.0.0->^7.1.0, mongodb-memory-server ^11.4.0->^12.0.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 5.0.0
 
 ### Major Changes
