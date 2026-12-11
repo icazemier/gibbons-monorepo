@@ -1,5 +1,13 @@
 # @icazemier/gibbons-postgresql
 
+## 6.1.1-beta.0
+
+### Patch Changes
+
+- 763de13: chore(deps): dependency updates @types/node ^26.6.11->^26.6.12
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 6.1.0
 
 ### Minor Changes

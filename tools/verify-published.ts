@@ -48,8 +48,13 @@ export interface RegistryTarget {
 // only ever costs the retry budget, so the cost of a generous window is paid
 // only by the slowest package; the rest return as soon as their version is
 // served.
-const RETRIES = 60;
-const RETRY_DELAY_MS = 10000;
+//
+// The budget is tunable for callers that need a fast answer instead of the
+// full window: tools/jsr-publish-retry.mjs checks between its publish
+// attempts with a tight budget, so a half-succeeded publish is recognized
+// as success without waiting minutes for a version that is not coming.
+const RETRIES = Number(process.env.VERIFY_RETRIES ?? 60);
+const RETRY_DELAY_MS = Number(process.env.VERIFY_RETRY_DELAY_MS ?? 10000);
 
 const isServed = async (
   target: RegistryTarget,
