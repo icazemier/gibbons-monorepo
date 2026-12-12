@@ -1,7 +1,7 @@
 {
   "name": "@icazemier/gibbons-postgresql",
   "private": false,
-  "version": "6.1.1",
+  "version": "6.1.2-beta.0",
   "type": "module",
   "description": "Gibbons is a Node.js module which helps in managing user groups and user permissions with `bitwise` efficiency.",
   "contributors": [
@@ -76,7 +76,7 @@
     "pg": "^8.11.0"
   },
   "dependencies": {
-    "@icazemier/gibbons": "^7.1.0",
+    "@icazemier/gibbons": "^7.1.1",
     "cosmiconfig": "^10.0.1",
     "pg-cursor": "^2.22.1",
     "yargs": "^18.2.1"
