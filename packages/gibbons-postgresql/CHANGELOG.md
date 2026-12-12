@@ -1,5 +1,13 @@
 # @icazemier/gibbons-postgresql
 
+## 6.1.2-beta.0
+
+### Patch Changes
+
+- b53340d: chore(deps): dependency updates @changesets/cli ^3.1.0->^3.2.0, @icazemier/gibbons ^7.1.0->^7.1.1
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 6.1.1
 
 ### Patch Changes
