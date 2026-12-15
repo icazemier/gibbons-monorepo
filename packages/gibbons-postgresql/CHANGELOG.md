@@ -1,5 +1,13 @@
 # @icazemier/gibbons-postgresql
 
+## 6.1.3-beta.0
+
+### Patch Changes
+
+- 0befe46: chore(deps): dependency updates rimraf ^6.1.4->^6.1.5
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 6.1.2
 
 ### Patch Changes
