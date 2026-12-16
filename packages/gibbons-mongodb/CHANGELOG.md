@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.1.4
+
+### Patch Changes
+
+- 6b8486b: fix(security): security fixes semver 7.8.5->7.8.6
+
+  Applied and verified by the Hatchet security flow.
+
 ## 5.1.4-beta.0
 
 ### Patch Changes
