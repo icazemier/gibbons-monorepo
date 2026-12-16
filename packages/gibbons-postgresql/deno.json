@@ -1,6 +1,6 @@
 {
   "name": "@icazemier/gibbons-postgresql",
-  "version": "6.1.4-beta.0",
+  "version": "6.1.4",
   "license": "MIT",
   "exports": "./src/index.ts",
   "exclude": [
