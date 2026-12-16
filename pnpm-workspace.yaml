@@ -58,6 +58,7 @@ overrides:
   esbuild: ^0.28.1
   cross-spawn: ^7.1.0
   typedoc>minimatch: ^10.2.6
+  semver: ^7.8.6
 
 # Single source of truth for shared DEV dependency versions.
 # Packages reference these via "catalog:". Bump once here.
