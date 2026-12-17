@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.1.5-beta.0
+
+### Patch Changes
+
+- 482629e: fix(security): security fixes vite 8.3.4->8.3.7
+
+  Applied and verified by the Hatchet security flow.
+
 ## 5.1.4
 
 ### Patch Changes
