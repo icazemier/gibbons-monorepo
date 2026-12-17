@@ -131,3 +131,4 @@ minimumReleaseAgeExclude:
   - "@changesets/write@1.1.1"
   - "@icazemier/gibbons@7.1.1"
   - rimraf@6.1.5
+  - mongodb@7.10.1
