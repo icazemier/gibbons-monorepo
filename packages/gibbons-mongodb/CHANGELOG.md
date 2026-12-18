@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.1.5-beta.1
+
+### Patch Changes
+
+- 3b2d1cc: chore(deps): dependency updates mongodb ^7.10.0->^7.10.1
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 5.1.5-beta.0
 
 ### Patch Changes
