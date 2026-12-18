@@ -116,7 +116,9 @@ if (import.meta.main) {
   }
 
   if (failed) {
-    error('a package is missing from a registry; the release did not fully ship');
+    error(
+      'a package is missing from a registry; the release did not fully ship'
+    );
     process.exit(1);
   }
 
