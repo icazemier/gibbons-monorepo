@@ -132,3 +132,5 @@ minimumReleaseAgeExclude:
   - "@icazemier/gibbons@7.1.1"
   - rimraf@6.1.5
   - mongodb@7.10.1
+  - mongodb-memory-server-core@12.1.0
+  - mongodb-memory-server@12.1.0
