@@ -88,25 +88,37 @@ const packageManifestFiles = async (
     .map((entry) => join(packagesDirectory, entry.name, 'package.json'));
 };
 
+// The live registry sweep only runs when this file is executed directly
+// (`node tools/verify-published.ts` — the release's verify job). It must NOT
+// run on import, because tools/verify-published.spec.ts imports these pure
+// helpers for its unit tests, and `pnpm test:tools` feeds every spec into the
+// same Node test run. If the sweep ran on import, a registry that fell behind
+// — exactly the failure this tool exists to catch — would red-X test:tools,
+// which gates the release's `lint` job, which is what would republish the
+// missing version. That is a deadlock: the tool that detects the outage would
+// block the release that fixes it. Guarding on `import.meta.main` keeps the
+// check live for the verify job while letting the unit tests stay green.
 let failed = false;
 
-for (const manifestFile of await packageManifestFiles('packages')) {
-  const { name, version } = await readManifest(manifestFile);
-  log(`${name}@${version}`);
+if (import.meta.main) {
+  for (const manifestFile of await packageManifestFiles('packages')) {
+    const { name, version } = await readManifest(manifestFile);
+    log(`${name}@${version}`);
 
-  for (const target of registryUrls(name)) {
-    if (await isServed(target, version)) {
-      log(`  ${target.label}: serving ${version}`);
-    } else {
-      error(`  ${target.label}: does NOT serve ${version}`);
-      failed = true;
+    for (const target of registryUrls(name)) {
+      if (await isServed(target, version)) {
+        log(`  ${target.label}: serving ${version}`);
+      } else {
+        error(`  ${target.label}: does NOT serve ${version}`);
+        failed = true;
+      }
     }
   }
-}
 
-if (failed) {
-  error('a package is missing from a registry; the release did not fully ship');
-  process.exit(1);
-}
+  if (failed) {
+    error('a package is missing from a registry; the release did not fully ship');
+    process.exit(1);
+  }
 
-log('every package is live on npm and JSR');
+  log('every package is live on npm and JSR');
+}
