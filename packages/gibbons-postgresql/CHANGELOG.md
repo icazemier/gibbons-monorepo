@@ -1,5 +1,17 @@
 # @icazemier/gibbons-postgresql
 
+## 6.2.0
+
+### Minor Changes
+
+- e212b5d: Promote the current development batch to a stable release: dependency updates (mongodb driver ^7.10.0 -> ^7.10.1, vite 8.3.4 -> 8.3.7) and the release-workflow race fix. Published to `latest` on promotion.
+
+### Patch Changes
+
+- 482629e: fix(security): security fixes vite 8.3.4->8.3.7
+
+  Applied and verified by the Hatchet security flow.
+
 ## 6.2.0-beta.1
 
 ### Minor Changes
