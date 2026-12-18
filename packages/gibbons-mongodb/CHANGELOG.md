@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.2.1
+
+### Patch Changes
+
+- cc7877a: chore(deps): dependency updates mongodb-memory-server ^12.0.0->^12.1.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 5.2.1-beta.0
 
 ### Patch Changes
