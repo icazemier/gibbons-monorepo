@@ -8,6 +8,18 @@ on:
       - development
   workflow_dispatch:
 
+# Two pushes to the same branch can both run the Release workflow (e.g. two
+# rapid-fire merges into development). Each one recomputes the same version
+# bump and collides on the shared `changeset-release/<branch>` branch — run B
+# dies at `gh pr create` because run A's PR for that branch already exists,
+# leaving npm unpublished while JSR shipped. Keyed on the branch, this cancels
+# the superseded run and serializes releases per branch. `cancel-in-progress`
+# is deliberately false for the release itself: publishing is not something to
+# cut short, so the older run completes and the newer one waits.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -153,9 +165,20 @@ jobs:
           git commit -m 'chore: version packages'
           git push --force origin "$BRANCH"
 
-          gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" \
-            --title 'chore: version packages' \
-            --body 'Applies pending changesets. Opened and merged by the Release workflow, which then publishes in the same run — the ruleset requires a pull request, so this is how the bump reaches the branch.'
+          # Idempotent PR create. Two Release runs can race on this shared branch
+          # (that race is what left npm unpublished on 2026-12-17: run B died at
+          # `gh pr create` because run A's PR for the branch already existed).
+          # The concurrency guard serializes releases, but a superseded run may
+          # still reach here mid-flight, so instead of failing, reuse the PR that
+          # already exists for this branch and merge it.
+          PR_URL="$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')"
+          if [ -z "$PR_URL" ]; then
+            gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" \
+              --title 'chore: version packages' \
+              --body 'Applies pending changesets. Opened and merged by the Release workflow, which then publishes in the same run — the ruleset requires a pull request, so this is how the bump reaches the branch.'
+          else
+            echo "PR for $BRANCH already exists ($PR_URL); reusing it"
+          fi
           gh pr merge "$BRANCH" --merge --delete-branch
 
           git checkout "$GITHUB_REF_NAME"

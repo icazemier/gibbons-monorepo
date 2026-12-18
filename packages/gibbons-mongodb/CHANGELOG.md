@@ -1,5 +1,27 @@
 # @icazemier/gibbons-mongodb
 
+## 5.2.0-beta.2
+
+### Minor Changes
+
+- e212b5d: Promote the current development batch to a stable release: dependency updates (mongodb driver ^7.10.0 -> ^7.10.1, vite 8.3.4 -> 8.3.7) and the release-workflow race fix. Published to `latest` on promotion.
+
+## 5.1.5-beta.1
+
+### Patch Changes
+
+- 3b2d1cc: chore(deps): dependency updates mongodb ^7.10.0->^7.10.1
+
+  Applied and verified by the Hatchet dependency-update flow.
+
+## 5.1.5-beta.0
+
+### Patch Changes
+
+- 482629e: fix(security): security fixes vite 8.3.4->8.3.7
+
+  Applied and verified by the Hatchet security flow.
+
 ## 5.1.4
 
 ### Patch Changes

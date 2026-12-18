@@ -43,7 +43,7 @@ allowBuilds:
 # The floor is ^4.3.1, not ^4.3.0: 4.3.0 is still vulnerable to GHSA-5p4m.
 overrides:
   minimatch: ^11.0.8
-  vite: ^8.3.4
+  vite: ^8.3.7
   fast-uri: ^4.2.3
   follow-redirects: ^1.16.2
   postcss: ^8.5.27
@@ -131,3 +131,4 @@ minimumReleaseAgeExclude:
   - "@changesets/write@1.1.1"
   - "@icazemier/gibbons@7.1.1"
   - rimraf@6.1.5
+  - mongodb@7.10.1
