@@ -40,6 +40,8 @@ Each package's `vite.config.ts` `globalSetup` spins up `mongodb-memory-server` (
 - `development` publishes the **beta** channel (`-beta.N`); `main` publishes `latest`. `main` accepts **development only** (enforced by `guard-release-flow.yml`).
 - Merging into `development`/`main` **is the whole release** — the `Release` workflow versions, publishes (npm → JSR → tag), and auto-merges its own bot PRs (`chore: version packages`, `chore: back-merge main into development`). **Ignore those PRs; do not touch them.**
 - A merge with **no changesets publishes nothing** — that's correct for tooling/CI/test changes. Only add a changeset (`pnpm changeset`) for user-facing changes. Pick bump by consumer impact (major = breaking, minor = new capability, patch = bugfix to existing behaviour).
+- **Promoting `development → main` with no pending changeset publishes nothing**, so `latest` cannot ship beta fixes that way. To promote, merge a changeset on `development` first (produces the next `-beta.N`), then merge `development → main`; the promote merge consumes it and bumps `X-beta.N → X`.
+- Releases are **serialized per branch** (`concurrency: group: release-${{ github.ref }}`, `cancel-in-progress: false`) and `gh pr create` for the version-branch is idempotent — this prevents the racing-run failure where JSR shipped but npm did not.
 - Pre-mode is automatic via `apply-pre-mode.ts`; never run `changeset pre enter`/`pre exit` by hand.
 - Publishing uses OIDC trusted publishing (npm + JSR) — no tokens to rotate.
 

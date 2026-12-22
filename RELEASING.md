@@ -55,6 +55,26 @@ is the right outcome for a change with nothing user-facing in it.
 A release cut on `main` is back-merged into `development` automatically, so the
 beta channel computes its next version from what has actually shipped.
 
+### Promoting `development` to `main` needs a changeset
+
+A plain `development → main` merge with **no pending changesets publishes
+nothing**: `main` exits pre-mode, `changeset version` finds nothing to consume,
+and `changeset publish` skips versions that already exist on npm — the beta
+versions — so `latest` stays stale. To promote already-released beta fixes to
+`latest`, first merge a changeset for the affected packages on `development`
+(produces the next `-beta.N`), then merge `development → main`. The promote merge
+consumes the changeset after exiting pre-mode, bumping `X-beta.N → X` and
+shipping the stable version to `latest`.
+
+### Releases are serialized per branch
+
+Two pushes to the same branch (e.g. two rapid-fire merges into `development`)
+would otherwise race on the shared `changeset-release/<branch>` branch and the
+version bump, and a superseded run could die mid-publish — the 2026-12-17
+incident, when `5.1.5-beta.0`/`6.1.5-beta.0` shipped to JSR but never to npm. The
+workflow keyed releases on the branch and forbids cancelling a run in progress,
+so the older run finishes publishing and the newer one waits its turn.
+
 You will see two short-lived pull requests go by, `chore: version packages` and
 `chore: back-merge main into development`. **Ignore them.** The workflow opens
 and merges each one itself; they exist only because the `Release branches`

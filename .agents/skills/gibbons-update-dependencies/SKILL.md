@@ -121,11 +121,11 @@ the release workflow exits pre-mode, `changeset version` finds nothing to
 consume, and `changeset publish` skips versions that already exist on npm (the
 beta versions), so `latest` stays stale.
 
-To promote already-released beta fixes to `latest`, add a **patch changeset** for
-the affected packages on `development`, merge it (produces the next `-beta.N`),
-then merge `development → main`. The promote merge consumes the changeset after
-exiting pre-mode, bumping `X-beta.N → X` and shipping the stable version to
-`latest`.
+To promote already-released beta fixes to `latest`, add a **changeset** for the
+affected packages on `development` (patch for a bugfix, minor for a new
+capability — either works), merge it (produces the next `-beta.N`), then merge
+`development → main`. The promote merge consumes the changeset after exiting
+pre-mode, bumping `X-beta.N → X` and shipping the stable version to `latest`.
 
 ## Gotchas
 
