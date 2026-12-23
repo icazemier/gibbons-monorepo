@@ -26,7 +26,7 @@ async function main() {
   };
 
   // 2. Connect to MongoDB
-  const mongoClient = await MongoClient.connect(mongoUri);
+  const mongoClient = await new MongoClient(mongoUri).connect();
 
   try {
     // 3. Create a seeder and populate groups + permissions
