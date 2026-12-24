@@ -73,7 +73,7 @@
     "access": "public"
   },
   "peerDependencies": {
-    "mongodb": "^6.0.0 || ^7.0.0"
+    "mongodb": "^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "dependencies": {
     "@icazemier/gibbons": "^7.1.1",
@@ -87,7 +87,7 @@
     "cross-env": "catalog:",
     "dotenv": "catalog:",
     "jsr": "catalog:",
-    "mongodb": "^7.10.1",
+    "mongodb": "^8.0.0",
     "mongodb-memory-server": "^12.1.0",
     "noop-stream": "catalog:",
     "rimraf": "catalog:",
