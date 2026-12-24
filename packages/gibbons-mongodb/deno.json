@@ -19,7 +19,7 @@
     "vite.config.ts"
   ],
   "imports": {
-    "mongodb": "npm:mongodb@^7.0.0",
+    "mongodb": "npm:mongodb@^8.0.0",
     "@icazemier/gibbons": "npm:@icazemier/gibbons@^7.1.1",
     "cosmiconfig": "npm:cosmiconfig@^10.0.1",
     "yargs": "npm:yargs@^18.2.1",
