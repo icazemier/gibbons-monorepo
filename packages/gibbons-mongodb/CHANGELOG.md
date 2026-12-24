@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.3.0
+
+### Minor Changes
+
+- e47424e: chore(deps): dependency updates mongodb ^7.10.1->^8.0.0, mongodb ^6.0.0 || ^7.0.0->^6.0.0 || ^7.0.0 || ^8.0.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 5.3.0-beta.0
 
 ### Minor Changes
