@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.3.1-beta.1
+
+### Patch Changes
+
+- 4755fb2: fix(security): security pins js-yaml
+
+  Applied and verified by the Hatchet security flow.
+
 ## 5.3.1-beta.0
 
 ### Patch Changes
