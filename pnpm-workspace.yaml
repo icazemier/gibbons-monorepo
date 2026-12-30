@@ -42,7 +42,7 @@ allowBuilds:
 # API, calls `load` — keeps a single js-yaml 4 in the tree and no 3.x line.
 # The floor is ^4.3.1, not ^4.3.0: 4.3.0 is still vulnerable to GHSA-5p4m.
 overrides:
-  minimatch: ^11.0.8
+  minimatch: ^11.0.25
   vite: ^8.3.7
   fast-uri: ^4.2.3
   follow-redirects: ^1.16.2
@@ -104,10 +104,10 @@ catalog:
   eslint-plugin-prettier: ^5.5.7
   husky: ^9.1.7
   noop-stream: ^1.0.0
-  rimraf: ^6.1.6
+  rimraf: ^6.1.7
   typedoc: ^0.28.20
   typescript: ^6.0.3
-  typescript-eslint: ^8.77.0
+  typescript-eslint: ^8.79.0
   vitest: ^5.1.2
 
 minimumReleaseAgeExclude:
