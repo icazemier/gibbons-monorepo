@@ -1,5 +1,13 @@
 # @icazemier/gibbons-mongodb
 
+## 5.3.1-beta.0
+
+### Patch Changes
+
+- c5d5348: chore(deps): dependency updates typescript-eslint ^8.77.0->^8.79.0, rimraf ^6.1.6->^6.1.7
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 5.3.0
 
 ### Minor Changes
